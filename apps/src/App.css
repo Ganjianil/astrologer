@@ -1,0 +1,535 @@
+/* src/App.css */
+
+/* --- 1. Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap');
+
+/* --- 2. Color Palette & Variables --- */
+:root {
+  /* Mystical and Royal Color Palette */
+  --primary-color: #7A49B8; /* Royal Purple - Main accent */
+  --secondary-color: #FFD700; /* Gold Accent - Highlights/Borders */
+  --text-color: #333;
+  --bg-dark: #1F1135; /* Deep Cosmic Indigo - Header/Footer background */
+  --bg-light: #F8F4FF; /* Very Light Lavender - Section background */
+  --light-text: #fff;
+  --card-bg: #fff;
+}
+
+/* --- 3. Global Resets and Typography --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lato', sans-serif; 
+  color: var(--text-color);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif; 
+    color: var(--bg-dark);
+}
+
+/* --- 4. Utilities & General Sections --- */
+section {
+    padding: 60px 20px; /* Mobile padding */
+    text-align: center;
+    border-bottom: 1px solid rgba(122, 73, 184, 0.1); 
+}
+
+@media (min-width: 768px) {
+    section {
+        padding: 80px 40px; /* Desktop padding */
+    }
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 25px; 
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    text-decoration: none;
+    border-radius: 50px; 
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(122, 73, 184, 0.4);
+}
+
+.cta-button:hover {
+    background-color: #925cd7;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(122, 73, 184, 0.6);
+}
+/* --- 5. Header & Navigation --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--bg-dark);
+    color: var(--light-text);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-size: 1.6em;
+    font-family: 'Playfair Display', serif; 
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav a:hover {
+    color: var(--secondary-color);
+}
+
+/* Mobile Navigation */
+.menu-toggle {
+    display: block; 
+    font-size: 1.5em;
+    background: none;
+    border: none;
+    color: var(--light-text);
+    cursor: pointer;
+}
+
+.nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    background-color: var(--bg-dark);
+    opacity: 0.98;
+}
+
+.nav.is-open {
+    display: flex;
+    padding-bottom: 10px;
+}
+
+.nav ul {
+    flex-direction: column;
+    text-align: center;
+    width: 100%;
+}
+
+.nav li {
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Desktop Navigation Overrides */
+@media (min-width: 768px) {
+    .menu-toggle {
+        display: none;
+    }
+    .header {
+        padding: 15px 40px;
+    }
+    .nav {
+        display: block;
+        position: static;
+        flex-direction: row;
+        width: auto;
+        opacity: 1;
+        background-color: transparent;
+    }
+    .nav ul {
+        flex-direction: row;
+    }
+    .nav li {
+        padding: 0;
+        border-top: none;
+    }
+}
+/* --- 6. Hero Section --- */
+.hero-section {
+    min-height: 80vh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--light-text);
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll; /* Scroll for mobile performance */
+    position: relative;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(31, 17, 53, 0.75);
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 90%;
+}
+
+.hero-content h1 {
+    font-size: 2.5em; 
+    color: var(--light-text);
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+@media (min-width: 768px) {
+    .hero-section {
+        min-height: 90vh;
+        background-attachment: fixed; /* Parallax on desktop */
+    }
+    .hero-content h1 {
+        font-size: 4em;
+    }
+}
+
+/* --- 7. Services Section --- */
+.services-section h2 {
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column on mobile */
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (min-width: 600px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+}
+
+.service-card {
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    background-color: var(--card-bg);
+    transition: transform 0.4s;
+    border-top: 5px solid var(--primary-color);
+    text-align: center;
+}
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(122, 73, 184, 0.3);
+}
+
+.service-icon {
+    font-size: 3.5em; 
+    margin-bottom: 15px;
+    color: var(--primary-color); 
+}
+
+/* --- 8. About Section --- */
+.about-content h2 {
+    font-size: 2em;
+}
+
+.astrologer-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    border: 5px solid var(--secondary-color);
+    box-shadow: 0 0 0 8px rgba(122, 73, 184, 0.1);
+}
+
+.about-intro, .about-callout {
+    padding: 0 5px;
+}
+
+.expertise-list {
+    text-align: left;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--bg-light);
+    border-radius: 10px;
+    border-left: 5px solid var(--primary-color);
+}
+
+.expertise-list ul {
+    list-style: none;
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+@media (min-width: 768px) {
+    .astrologer-photo {
+        width: 200px;
+        height: 200px;
+        border: 6px solid var(--secondary-color);
+    }
+    .expertise-list ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.about-callout {
+    font-size: 1.2em;
+    font-style: italic;
+    color: var(--primary-color);
+    padding: 15px;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+
+/* --- 9. Testimonials Section (Horizontal Scroll) --- */
+.testimonials-section {
+    background-color: var(--bg-dark);
+}
+
+.testimonials-section h2 {
+    font-size: 2em;
+    color: var(--secondary-color);
+}
+
+.testimonials-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px 5px; 
+    overflow-x: auto; 
+    scroll-snap-type: x mandatory;
+    padding-bottom: 40px; 
+}
+
+.testimonial-card {
+    min-width: 85vw; /* Takes up most of the mobile viewport width */
+    max-width: 350px; 
+    padding: 25px;
+    background-color: rgba(255, 255, 255, 0.95); 
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    scroll-snap-align: start;
+    border-left: 4px solid var(--secondary-color);
+    color: var(--text-color);
+}
+
+@media (min-width: 768px) {
+    .testimonial-card {
+        min-width: 350px;
+    }
+    .testimonials-container {
+        justify-content: center;
+    }
+}
+
+
+/* --- 10. Consultation Form Section --- */
+.consult-form-section h2 {
+    font-size: 2em;
+    color: var(--primary-color);
+}
+
+.contact-form {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: left;
+    padding: 25px; 
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--bg-dark);
+    font-weight: 700;
+}
+
+.form-group input, 
+.form-group textarea, 
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    background-color: #fcfcfc;
+}/* --- 11. Footer --- */
+.footer {
+    background-color: var(--bg-dark);
+    color: var(--light-text);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-tagline {
+    font-family: 'Playfair Display', serif; 
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    color: var(--secondary-color);
+}
+
+.footer-links a, .social-links a {
+    color: var(--bg-light);
+    margin: 0 8px; /* Closer links on mobile */
+    text-decoration: none;
+    transition: color 0.3s;
+    display: inline-block;
+    padding: 5px 0;
+}
+
+.footer-links a:hover, .social-links a:hover {
+    color: var(--secondary-color);
+}
+
+.footer-copyright {
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 20px;
+}
+
+
+/* --- 12. Floating Contact Buttons (Mobile-First Sticky Bar) --- */
+
+.floating-contact-buttons {
+    /* Mobile: Full-width sticky bar at the bottom */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000; 
+    display: flex; 
+    width: 100%;
+    padding: 10px 10px;
+    justify-content: space-between; 
+    background-color: rgba(255, 255, 255, 0.95);
+    border-top: 1px solid #ddd;
+}
+
+.whatsapp-button, .call-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1; 
+    margin: 0 5px;
+    padding: 15px 10px; 
+    border-radius: 5px; 
+    font-weight: 700;
+    font-size: 1.1em;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.whatsapp-button {
+    background-color: #25D366; /* WhatsApp Green */
+    color: white;
+}
+
+.call-button {
+    background-color: var(--primary-color); /* Royal Purple */
+    color: var(--light-text);
+}
+
+/* Desktop Optimization for Buttons: Floating Side Icons */
+@media (min-width: 768px) {
+    .floating-contact-buttons {
+        /* Revert to floating icons positioned on the side */
+        width: auto;
+        padding: 0;
+        bottom: 30px; 
+        left: auto;
+        right: auto;
+        background-color: transparent;
+        border-top: none;
+    }
+    
+    .whatsapp-button, .call-button {
+        /* Revert to floating pill shape */
+        position: fixed;
+        width: auto;
+        flex-grow: 0;
+        margin: 0;
+        padding: 12px 20px; 
+        border-radius: 50px; 
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        font-size: 1em;
+    }
+    
+    .whatsapp-button {
+        right: 30px;
+    }
+    
+    .call-button {
+        right: 180px; /* Positioned to the left of WhatsApp */
+    }
+}
+/* --- 8. About Section --- */
+/* ... (rest of your .about-content and h2 styles) ... */
+
+.astrologer-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    object-position: top center; /* <--- ADD THIS LINE */
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    border: 5px solid var(--secondary-color);
+    box-shadow: 0 0 0 8px rgba(122, 73, 184, 0.1);
+}
+
+@media (min-width: 768px) {
+    .astrologer-photo {
+        width: 200px;
+        height: 200px;
+        border: 6px solid var(--secondary-color);
+    }
+    /* ... rest of desktop media query styles ... */
+}
